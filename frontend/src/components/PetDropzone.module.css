@@ -1,0 +1,109 @@
+.wrapper {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.zone {
+  border: 2px dashed var(--border-strong);
+  border-radius: 4px;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  background: var(--parch-dark);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+/* Corner flourishes */
+.zone::before, .zone::after {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  border-color: var(--moss);
+  border-style: solid;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+.zone::before { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-radius: 2px 0 0 0; }
+.zone::after  { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-radius: 0 0 2px 0; }
+
+.zone:hover, .zone.dragging {
+  background: var(--gold-pale);
+  border-color: var(--gold);
+  border-style: solid;
+}
+.zone:hover::before, .zone:hover::after,
+.zone.dragging::before, .zone.dragging::after { opacity: 0.9; border-color: var(--gold); }
+
+.zone.loading { cursor: default; }
+
+.hidden { display: none; }
+
+/* Idle */
+.idle { display: flex; flex-direction: column; align-items: center; gap: 0.65rem; }
+
+.iconFrame {
+  color: var(--moss);
+  transition: color 0.2s, transform 0.2s;
+}
+.zone:hover .iconFrame { color: var(--gold); transform: scale(1.08); }
+
+.mainText {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.subText { font-size: 0.8rem; color: var(--muted); }
+
+.link {
+  color: var(--moss);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.zone:hover .link { color: var(--gold); }
+
+.hint {
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+
+/* Loading */
+.loadingState { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+
+.pawWrap { color: var(--moss); }
+
+.pawSvg {
+  width: 48px;
+  height: 48px;
+  animation: pawBounce 1.2s ease-in-out infinite;
+}
+
+@keyframes pawBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-6px) scale(1.05); }
+}
+
+.loadingText {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--ink);
+}
+.loadingSubtext { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
+
+/* Error */
+.error {
+  font-size: 0.78rem;
+  color: #8b2c2c;
+  background: rgba(139, 44, 44, 0.06);
+  border-left: 3px solid #8b2c2c;
+  padding: 0.4rem 0.75rem;
+}
